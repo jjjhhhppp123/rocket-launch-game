@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>火箭發射｜春酒連打大賽</title>
+<link rel="icon" href="assets/rocket.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="ui">
+  <!-- 主選單 -->
+  <section id="menu" class="panel">
+    <img class="logo" src="assets/rocket.png" alt="">
+    <h1>火箭發射<small>春酒連打大賽</small></h1>
+    <p class="sub">限時狂按按鈕，把火箭推得越高越好！</p>
+    <div class="row"><span>挑戰時間</span>
+      <button class="chip" data-dur="5">5秒</button>
+      <button class="chip on" data-dur="10">10秒</button>
+      <button class="chip" data-dur="15">15秒</button>
+    </div>
+    <button class="btn orange" id="btnSingle">單人挑戰 ▶</button>
+    <button class="btn" id="btnMulti">多人對戰</button>
+    <button class="btn" id="btnBoard">排行榜</button>
+    <button class="btn small" id="btnHelp">玩法說明</button>
+  </section>
+
+  <!-- 設定玩家 -->
+  <section id="setup" class="panel hidden">
+    <h2 id="setupTitle">單人挑戰</h2>
+    <div class="row" id="countRow"><span>人數</span>
+      <button class="chip on" data-n="2">2人</button>
+      <button class="chip" data-n="3">3人</button>
+      <button class="chip" data-n="4">4人</button>
+    </div>
+    <div id="names"></div>
+    <button class="btn red big" id="btnGo">發射！</button>
+    <button class="btn small" data-back>返回</button>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="panel hidden">
+    <h2 id="resTitle">時間到！</h2>
+    <div id="resBody"></div>
+    <button class="btn orange" id="btnAgain">再玩一次</button>
+    <button class="btn" id="btnNext">下一位挑戰者</button>
+    <button class="btn small" data-back>回主選單</button>
+  </section>
+
+  <!-- 排行榜 -->
+  <section id="board" class="panel hidden">
+    <h2>排行榜</h2>
+    <p class="sub">以「每秒連打次數」排名（存在這台電腦）</p>
+    <ol id="boardList"></ol>
+    <button class="btn small" id="btnClear">清除紀錄</button>
+    <button class="btn small" data-back>返回</button>
+  </section>
+
+  <!-- 說明 -->
+  <section id="help" class="panel hidden">
+    <h2>玩法說明</h2>
+    <ul class="help">
+      <li>倒數 3、2、1 後開始，限時內<b>按越多下，火箭飛越高</b>。</li>
+      <li>單人：按 <kbd>空白鍵</kbd>、<kbd>A</kbd> 或點螢幕任何地方。</li>
+      <li>多人：P1 <kbd>A</kbd>、P2 <kbd>L</kbd>、P3 <kbd>Z</kbd>、P4 <kbd>M</kbd>；觸控螢幕點自己那一排。</li>
+      <li>按住不放不算，要一下一下按！</li>
+      <li>高度門檻：雲層 → 大氣層 → 月球 → 火星 → 銀河。</li>
+    </ul>
+    <button class="btn small" data-back>返回</button>
+  </section>
+</div>
+
+<button id="mute" title="音效開關">音效 開</button>
+<script src="game.js"></script>
+</body>
+</html>
